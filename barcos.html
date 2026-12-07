@@ -2,79 +2,83 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lake House Boats - Os nossos Barcos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barcos | Lake House Boats</title>
+    <meta name="description" content="Conheça a frota da Lake House Boats: veleiros, catamarãs e iates disponíveis para aluguer por noite com todo o conforto.">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
+    <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
+
     <header>
         <div class="logo-container">
             <img src="images/logotipo-LakeHouseBoats.png" alt="Logótipo Lake House Boats" class="site-logo">
-            <h1>Lake House Boats</h1>
+            <span class="marca-titulo">Lake House Boats</span>
         </div>
-        <nav>
+        <nav aria-label="Principal">
             <ul>
                 <li><a href="index.html">Início</a></li>
-                <li><a href="barcos.html">Barcos</a></li>
+                <li><a href="barcos.html" aria-current="page">Barcos</a></li>
                 <li><a href="reservas.html">Reservas</a></li>
                 <li><a href="contactos.html">Contactos</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="conteudo">
         <section class="catalogo-sec">
-    <h2>Os nossos barcos</h2>
-    <p class="subtitulo-destaque">Conheça os nossos barcos disponíveis para aluguer por noite, equipados com todo o conforto para a sua estadia na água.</p>
-    
-    <div class="grelha-barcos">
-        <!-- Cartão 1: Veleiro -->
-        <article class="card-barco">
-            <div class="card-imagem">
-                <img src="images/veleiro_8_pessoas.jpg" alt="Veleiro Atlantic Star">
-            </div>
-            <div class="card-conteudo">
-                <h3>Veleiro Atlantic Star</h3>
-                <p>Lotação: 8 pessoas | Comprimento: 12m</p>
-                <p class="descricao">Embarcação espaçosa ideal para grupos e famílias, com excelentes condições de hospitalidade.</p>
-                <span class="preco">150€ / noite</span>
-                <a href="reservas.html" class="btn-card">Reservar</a>
-            </div>
-        </article>
+            <h1>Os nossos barcos</h1>
+            <p class="subtitulo-destaque">Conheça os nossos barcos disponíveis para aluguer por noite, equipados com todo o conforto para a sua estadia na água.</p>
 
-        
-        <!-- Cartão 2: Catamarã -->
-<article class="card-barco">
-    <div class="card-imagem">
-        <img src="images/catamara.jpg" alt="Catamarã Horizon">
-    </div>
-    <div class="card-conteudo">
-        <h3>Catamarã Horizon</h3>
-        <p>Lotação: 10 pessoas | Comprimento: 14m</p>
-        <p class="descricao">Catamarã com áreas amplas de convés para desfrutar da paisagem em plena tranquilidade.</p>
-        <span class="preco">220€ / noite</span>
-        <a href="reservas.html" class="btn-card">Reservar</a>
-    </div>
-</article>
+            <div class="grelha-barcos">
+                <!-- Cartão 1: Veleiro -->
+                <article class="card-barco">
+                    <div class="card-imagem">
+                        <img src="images/veleiro_8_pessoas.jpg" alt="Veleiro Atlantic Star">
+                    </div>
+                    <div class="card-conteudo">
+                        <h2>Veleiro Atlantic Star</h2>
+                        <p>Lotação: 8 pessoas | Comprimento: 12m</p>
+                        <p class="descricao">Embarcação espaçosa ideal para grupos e famílias, com excelentes condições de hospitalidade.</p>
+                        <span class="preco">150€ / noite</span>
+                        <a href="reservas.html" class="btn-card">Reservar</a>
+                    </div>
+                </article>
 
-        <!-- Cartão 3: Iate -->
-<article class="card-barco">
-    <div class="card-imagem">
-        <img src="images/iate.jpg" alt="Iate Sunset Classic">
-    </div>
-    <div class="card-conteudo">
-        <h3>Iate Sunset Classic</h3>
-        <p>Lotação: 6 pessoas | Comprimento: 10m</p>
-        <p class="descricao">Design clássico e acolhedor, perfeito para estadias românticas.</p>
-        <span class="preco">180€ / noite</span>
-        <a href="reservas.html" class="btn-card">Reservar</a>
-    </div>
-</article>
-    </div>
-</section>
+                <!-- Cartão 2: Catamarã -->
+                <article class="card-barco">
+                    <div class="card-imagem">
+                        <img src="images/catamara.jpg" alt="Catamarã Horizon">
+                    </div>
+                    <div class="card-conteudo">
+                        <h2>Catamarã Horizon</h2>
+                        <p>Lotação: 10 pessoas | Comprimento: 14m</p>
+                        <p class="descricao">Catamarã com áreas amplas de convés para desfrutar da paisagem em plena tranquilidade.</p>
+                        <span class="preco">220€ / noite</span>
+                        <a href="reservas.html" class="btn-card">Reservar</a>
+                    </div>
+                </article>
+
+                <!-- Cartão 3: Iate -->
+                <article class="card-barco">
+                    <div class="card-imagem">
+                        <img src="images/iate.jpg" alt="Iate Sunset Classic">
+                    </div>
+                    <div class="card-conteudo">
+                        <h2>Iate Sunset Classic</h2>
+                        <p>Lotação: 6 pessoas | Comprimento: 10m</p>
+                        <p class="descricao">Design clássico e acolhedor, perfeito para estadias românticas.</p>
+                        <span class="preco">180€ / noite</span>
+                        <a href="reservas.html" class="btn-card">Reservar</a>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
+
     <footer>
-        <p>&copy; 2026 Lake House Boats. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
     </footer>
 </body>
 </html>
