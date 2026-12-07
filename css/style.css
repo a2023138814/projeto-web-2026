@@ -1,251 +1,257 @@
-/* Configurações Globais */
-* {
+/* Variáveis (cores, espaçamentos, raios) */
+:root {
+    /* Cores por função */
+    --cor-fundo: #0b1d3a;
+    --cor-fundo-alt: #071328;
+    --cor-superficie: #020817;
+    --cor-texto: #f2f4f8;
+    --cor-texto-suave: #cbd5e1;
+    --cor-primaria: #2563eb;
+    --cor-primaria-escura: #1d4ed8;
+    --cor-acento: #ff9900;
+    --cor-acento-escuro: #e68a00;
+    --cor-sucesso: #4ade80;
+    --cor-borda: rgba(212, 175, 55, 0.3);
+    --cor-borda-suave: #1e3a8a;
+
+    /* Escala de espaçamentos */
+    --esp-1: 0.25rem; /* 4px */
+    --esp-2: 0.5rem;  /* 8px */
+    --esp-3: 1rem;    /* 16px */
+    --esp-4: 1.5rem;  /* 24px */
+    --esp-5: 2rem;    /* 32px */
+    --esp-6: 4rem;    /* 64px */
+
+    /* Cantos e sombras */
+    --raio: 8px;
+    --sombra: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/*  Base: reset, tipografia e acessibilidade*/
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-/* Cabeçalho e Navegação */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-}
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
+
+html {
+    font-size: 100%;
 }
 
-nav .logo h1 {
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+p {
+    max-width: 65ch;
+}
+
+/* Link "Saltar para o conteúdo" */
+.saltar {
+    position: absolute;
+    left: -9999px;
+}
+
+.saltar:focus {
+    position: fixed;
+    left: var(--esp-3);
+    top: var(--esp-3);
+    z-index: 1000;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    padding: var(--esp-2) var(--esp-3);
+    border-radius: var(--raio);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+    outline: 3px solid var(--cor-acento);
+    outline-offset: 2px;
+}
+
+/* Respeito por redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/*Layout: contentor, cabeçalho, grelhas e rodapé */
+.contentor {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--esp-4);
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: var(--esp-3) var(--esp-4);
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-3);
+}
+
+.logo-container img,
+.site-logo {
+    height: 3.125rem;
+    width: auto;
+}
+
+.logo-container h1,
+.marca-titulo {
     font-size: 1.5rem;
+    color: var(--cor-texto);
     letter-spacing: 1px;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 1.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: 0;
 }
 
 nav ul li a {
-    color: #fff;
+    display: inline-block;
+    padding: var(--esp-2) var(--esp-3);
+    color: var(--cor-texto);
     text-decoration: none;
     font-weight: bold;
     transition: color 0.3s ease;
 }
 
 nav ul li a:hover {
-    color: #00a0ff;
+    color: var(--cor-sucesso);
 }
 
-/* Secção Principal / Hero */
-.hero {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/Fundo-grande.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #ffffff;
-    padding: 80px 20px;
+nav ul li a[aria-current="page"] {
+    color: var(--cor-acento);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.destaques-sec,
+.catalogo-sec {
+    padding-block: var(--esp-5);
+}
+
+.grelha-barcos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--esp-4);
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--esp-4);
+}
+
+footer {
+    background-color: var(--cor-fundo-alt);
+    color: var(--cor-texto-suave);
     text-align: center;
+    padding: var(--esp-4);
+    margin-top: var(--esp-6);
+    border-top: 1px solid var(--cor-borda-suave);
 }
 
-.hero h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+footer p {
+    margin-inline: auto;
 }
 
-.hero p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-}
-
+/*Componentes: botões, cartões e formulários */
 .btn {
     display: inline-block;
-    background-color: #ff9900;
-    color: #fff;
-    padding: 0.75rem 1.5rem;
+    background-color: var(--cor-acento);
+    color: var(--cor-superficie);
+    padding: var(--esp-2) var(--esp-4);
     text-decoration: none;
     font-weight: bold;
-    border-radius: 4px;
+    border-radius: var(--raio);
     transition: background-color 0.3s ease;
 }
 
 .btn:hover {
-    background-color: #e68a00;
-}
-
-/* Secção de Destaques */
-.destaques {
-    max-width: 1200px;
-    margin: 3rem auto;
-    padding: 0 2rem;
-}
-
-.destaques h3 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    color: #003366;
-}
-
-/* Rodapé */
-footer {
-    background-color: #071328;
-    color: #94a3b8;
-    text-align: center;
-    padding: 20px;
-    margin-top: 50px;
-    border-top: 1px solid #1e3a80;
-}
-
-/* Grelha de Barcos */
-.grid-barcos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    background-color: var(--cor-acento-escuro);
 }
 
 .card-barco {
-    background-color: #0b1d3a; /* Fundo azul escuro original */
-    border: 1px solid rgba(212, 175, 55, 0.3); /* Sutil contorno dourado opcional */
-    border-radius: 8px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
     overflow: hidden;
     text-align: left;
     display: flex;
     flex-direction: column;
 }
-.card-barco:hover {
-    transform: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
 
 .card-imagem {
     width: 100%;
-    height: 200px;
+    height: 12.5rem;
     overflow: hidden;
-    background-color: #0b1d3a;
+    background-color: var(--cor-fundo);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 12px 12px 0 12px; /* Espaço em cima e nas laterais, colado ao texto em baixo */
+    padding: var(--esp-3) var(--esp-3) 0 var(--esp-3);
 }
+
 .card-imagem img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Mostra a imagem inteira sem cortes */
-    display: block;
-}
-
-.card-barco img:hover {
-    transform: none;
+    object-fit: contain;
 }
 
 .card-conteudo {
-    padding: 1.5rem;
-}
-
-.card-conteudo h4 {
-    color: #003366;
-    margin-bottom: 0.5rem;
-}
-
-.card-conteudo p {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 1rem;
-}
-
-.preco {
-    display: block;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #003366;
-    margin-bottom: 1rem;
-}
-
-.btn-card {
-    display: block;
-    text-align: center;
-    background-color: #003366;
-    color: #fff;
-    padding: 0.5rem;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
-}
-
-.btn-card:hover {
-    background-color: #04daff;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.site-logo {
-    height: 100px;
-    width: auto;
-}
-
-/* Estilos da Página de Barcos / Catálogo */
-.catalogo-sec {
-    padding: 50px 20px;
-    text-align: center;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.catalogo-sec h2 {
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-    color: #ffffff;
-}
-
-.catalogo-sec p {
-    font-size: 1.1rem;
-    margin-bottom: 30px;
-    color: #666666;
-}
-
-/* Grelha de barcos (3 colunas lado a lado) */
-.grelha-barcos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    padding: 10px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-@media (max-width: 900px) {
-    .grelha-barcos {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* Conteúdo interno do cartão com texto claro legível */
-.card-conteudo {
-    padding: 20px;
+    padding: var(--esp-4);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--esp-2);
     flex-grow: 1;
 }
 
-.card-conteudo h3 {
+.card-conteudo h3,
+.card-conteudo h4 {
     font-size: 1.3rem;
-    color: #ffffff;
+    color: var(--cor-texto);
     margin: 0;
 }
 
 .card-conteudo p {
-    color: #cbd5e1; /* Texto claro para fundo escuro */
+    color: var(--cor-texto-suave);
     font-size: 0.95rem;
     margin: 0;
 }
@@ -255,94 +261,46 @@ footer {
 }
 
 .preco {
+    display: block;
     font-weight: bold;
     font-size: 1.2rem;
-    color: #4ade80; /* Preço dextacado em verde legível */
-    margin-top: 10px;
+    color: var(--cor-sucesso);
+    margin-top: var(--esp-2);
 }
 
 .btn-card {
-    display: inline-block;
-    background-color: #2563eb;
-    color: #fff;
-    padding: 10px;
+    display: block;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    padding: var(--esp-2) var(--esp-3);
     text-align: center;
     text-decoration: none;
-    border-radius: 4px;
-    margin-top: 10px;
+    font-weight: bold;
+    border-radius: var(--raio);
+    margin-top: var(--esp-2);
     transition: background-color 0.2s ease;
 }
 
 .btn-card:hover {
-    background-color: #1d4ed8;
+    background-color: var(--cor-primaria-escura);
 }
 
-.subtitulo-destaque {
-    color: #f8fafc !important;
-    font-weight: 500;
-    font-size: 1.15rem;
-    margin-bottom: 40px;
-}
-
-body {
-    background-color: #0b1d3a;
-    color: #f2f4f8;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-}
-
-
-header nav ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-}
-
-header nav ul li a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-header nav ul li a:hover {
-    color: #4ade80;
-}
-
-/* Estilos para a Página de Reservas */
-.reserva-sec {
-    max-width: 600px;
-    width: 100%;
-    margin: 40px auto;
-    padding: 30px;
-    background-color: #0b1d3a;
-    border-radius: 8px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-    color: #ffffff;
-}
-
-.reserva-sec h2 {
-    text-align: center;
-    margin-bottom: 10px;
-    color: #ffffff;
-}
 .form-reserva {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--esp-4);
 }
 
 .form-grupo {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--esp-2);
 }
 
 .form-linha {
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: var(--esp-3);
 }
 
 .form-linha .form-grupo {
@@ -351,116 +309,173 @@ header nav ul li a:hover {
 
 .form-reserva label {
     font-weight: bold;
-    color: #cbd5e1;
+    color: var(--cor-texto-suave);
 }
 
 .form-reserva input,
 .form-reserva select {
-    padding: 12px;
-    border-radius: 4px;
-    border: 1px solid #1e3a8a;
-    background-color: #020817;
-    color: #ffffff;
+    padding: var(--esp-3);
+    border-radius: var(--raio);
+    border: 1px solid var(--cor-borda-suave);
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
     font-size: 1rem;
 }
 
 .form-reserva input:focus,
 .form-reserva select:focus {
     outline: none;
-    border-color: #3b82f6;
+    border-color: var(--cor-primaria);
 }
 
 .btn-enviar {
-    background-color: #2563eb;
-    color: #ffffff;
-    padding: 14px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    padding: var(--esp-3) var(--esp-4);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--raio);
     font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    margin-top: 10px;
+    margin-top: var(--esp-2);
 }
 
 .btn-enviar:hover {
-    background-color: #1d4ed8;
+    background-color: var(--cor-primaria-escura);
 }
 
-@media (max-width: 600px) {
-    .form-linha {
-        flex-direction: column;
-        gap: 20px;
-    }
+/* Páginas: estilos específicos*/
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/Fundo-grande.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--cor-texto);
+    padding: var(--esp-6) var(--esp-4);
+    text-align: center;
 }
 
-/* Estilos para o Logótipo no Cabeçalho */
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: var(--esp-3);
 }
 
-.logo-container img {
-    height: 50px; /* Ajusta a altura da imagem para ficar proporcional */
-    width: auto;
+.hero p {
+    font-size: 1.1rem;
+    margin-inline: auto;
+    margin-bottom: var(--esp-4);
 }
 
-.logo-container h1 {
-    font-size: 1.5rem;
-    color: #ffffff;
-    margin: 0;
+.destaques-sec h2 {
+    width: 100%;
+    max-width: 1200px;
+    margin: var(--esp-5) auto var(--esp-4) auto;
+    padding-inline: var(--esp-4);
+    font-size: 1.8rem;
+    color: var(--cor-texto);
 }
 
-.destaques h2,
-.secao-destaques h2 {
-    margin-left: 40px; /* Ajusta para dar o espaçamento pretendido */
-    margin-bottom: 20px;
+.catalogo-sec {
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--esp-4);
 }
 
-main section h2 {
-    margin-left: 40px;
-    margin-bottom: 25px;
+.catalogo-sec h2 {
+    font-size: 2rem;
+    margin-bottom: var(--esp-2);
+    color: var(--cor-texto);
 }
 
-/* --- Estilos Responsivos para Telemóveis --- */
-@media (max-width: 768px) {
-    /* Ajusta o cabeçalho para empilhar o logótipo e o menu verticalmente */
+.catalogo-sec p {
+    font-size: 1.05rem;
+    margin-inline: auto;
+    margin-bottom: var(--esp-4);
+    color: var(--cor-texto-suave);
+}
+
+.subtitulo-destaque {
+    color: var(--cor-texto);
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-inline: auto;
+    margin-bottom: var(--esp-5);
+}
+
+.reserva-sec {
+    width: 95%;
+    max-width: 600px;
+    margin: var(--esp-4) auto;
+    padding: var(--esp-4);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    color: var(--cor-texto);
+}
+
+.reserva-sec h2 {
+    text-align: center;
+    margin-bottom: var(--esp-2);
+    color: var(--cor-texto);
+}
+
+/* Utilitários */
+.texto-centro {
+    text-align: center;
+}
+
+/*  Media queries (mobile-first, do menor para o maior) */
+@media (min-width: 768px) {
     header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px;
-        text-align: center;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: var(--esp-3) var(--esp-5);
+        text-align: left;
     }
 
     .logo-container {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
-    /* Ajusta a barra de navegação para ocupar o espaço de forma limpa */
+    nav {
+        justify-content: flex-end;
+    }
+
     nav ul {
-        flex-direction: column;
-        gap: 10px;
-        padding: 0;
+        flex-direction: row;
+        gap: var(--esp-4);
     }
 
-    /* Garante que os cartões de barcos e secções ocupam 100% da largura com margens seguras */
-    .destaques-container,
-    .barcos-grid {
-        flex-direction: column;
-        padding: 0 15px;
+    .hero {
+        padding: var(--esp-6) var(--esp-5);
     }
 
-    /* Ajusta o formulário de reservas para ecrãs pequenos */
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+
+    .catalogo-sec h2 {
+        font-size: 2.2rem;
+    }
+
     .reserva-sec {
-        width: 95%;
-        margin: 20px auto;
-        padding: 20px;
+        width: 100%;
+        margin: var(--esp-5) auto;
+        padding: var(--esp-5);
     }
 
     .form-linha {
-        flex-direction: column;
-        gap: 15px;
+        flex-direction: row;
+        gap: var(--esp-4);
+    }
+}
+
+@media (min-width: 992px) {
+    .grelha-barcos {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
