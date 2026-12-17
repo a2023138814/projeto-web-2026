@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administração | Lake House Boats</title>
+    <meta name="description"
+        content="Área de administração da Lake House Boats: gestão de barcos e consulta de reservas.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logotipo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
+
+    <!-- Cabeçalho e Navegação -->
+    <header>
+        <div class="logo-container">
+            <img src="images/logotipo.png" alt="Logótipo Lake House Boats" class="site-logo">
+            <span class="marca-titulo">Lake House Boats</span>
+        </div>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="barcos.html">Barcos</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="minha-area.html">A minha área</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal: Administração -->
+    <main id="conteudo">
+        <section class="area-sec">
+            <h1>Administração</h1>
+            <p id="estado-admin">A verificar a sessão...</p>
+
+            <div id="painel-admin" hidden>
+                <h2>Barcos</h2>
+
+                <form class="form-reserva" id="form-barco">
+                    <fieldset>
+                        <legend id="titulo-form-barco">Adicionar barco</legend>
+
+                        <div class="form-grupo">
+                            <label for="barco-id">Identificador * (minúsculas e hífenes, sem espaços)</label>
+                            <input type="text" id="barco-id" name="id" required pattern="[a-z0-9-]+"
+                                title="Use só letras minúsculas, números e hífenes (ex.: lancha-azul)"
+                                placeholder="Ex: lancha-azul">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="barco-nome">Nome *</label>
+                            <input type="text" id="barco-nome" name="nome" required placeholder="Ex: Lancha Azul">
+                        </div>
+
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="barco-lotacao">Lotação *</label>
+                                <input type="number" id="barco-lotacao" name="lotacao" min="1" max="20" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="barco-preco">Preço por noite (€) *</label>
+                                <input type="number" id="barco-preco" name="preco" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-linha">
+                            <div class="form-grupo">
+                                <label for="barco-comprimento">Comprimento</label>
+                                <input type="text" id="barco-comprimento" name="comprimento" placeholder="Ex: 12m">
+                            </div>
+                            <div class="form-grupo">
+                                <label for="barco-imagem">Imagem</label>
+                                <input type="text" id="barco-imagem" name="imagem"
+                                    placeholder="Ex: images/lancha-azul.jpg">
+                            </div>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="barco-descricao">Descrição</label>
+                            <textarea id="barco-descricao" name="descricao" rows="3"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <div class="acoes-reserva">
+                        <button type="submit" class="btn-enviar">Guardar barco</button>
+                        <button type="button" class="btn-secundario" id="btn-cancelar-edicao" hidden>Cancelar
+                            edição</button>
+                    </div>
+                    <p id="mensagem-barcos" class="nota-campo" aria-live="polite"></p>
+                </form>
+
+                <div class="tabela-contentor">
+                    <table class="tabela-admin">
+                        <caption>Barcos registados</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Lotação</th>
+                                <th scope="col">Preço/noite</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-barcos"></tbody>
+                    </table>
+                </div>
+
+                <h2>Todas as reservas</h2>
+                <div class="tabela-contentor">
+                    <table class="tabela-admin">
+                        <caption>Reservas de todos os clientes</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Barco</th>
+                                <th scope="col">Check-in</th>
+                                <th scope="col">Check-out</th>
+                                <th scope="col">Hóspedes</th>
+                                <th scope="col">Cliente</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-reservas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
+    </footer>
+</body>
+
+</html>

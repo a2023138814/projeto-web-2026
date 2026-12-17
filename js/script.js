@@ -8,6 +8,25 @@ document.addEventListener("DOMContentLoaded", () => {
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
         : null;
 
+    // Lê os barcos da base de dados (tabela barcos). Se não for possível, usa o ficheiro data/barcos.json
+    async function obterBarcos() {
+        if (supabaseClient) {
+            const { data, error } = await supabaseClient
+                .from("barcos")
+                .select("*")
+                .order("preco_noite", { ascending: true });
+
+            if (!error) {
+                // Na base de dados o preço chama-se preco_noite; no resto do código usamos precoNoite
+                return data.map((barco) => ({ ...barco, precoNoite: barco.preco_noite }));
+            }
+            console.error(error);
+        }
+
+        const resposta = await fetch("data/barcos.json");
+        return resposta.json();
+    }
+
     // Menu mobile (< 768px)
     const navPrincipal = document.querySelector('header nav[aria-label="Principal"]');
     const listaNav = navPrincipal ? navPrincipal.querySelector("ul") : null;
@@ -37,13 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const listaBarcos = document.getElementById("lista-barcos");
 
     if (listaBarcos) {
-        fetch("data/barcos.json")
-            .then((resposta) => {
-                if (!resposta.ok) {
-                    throw new Error("Não foi possível carregar data/barcos.json");
-                }
-                return resposta.json();
-            })
+        obterBarcos()
             .then((barcos) => {
                 listaBarcos.innerHTML = "";
 
@@ -216,8 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Só corre na página de reservas
     if (formReserva && selectBarco) {
-        fetch("data/barcos.json")
-            .then((resposta) => resposta.json())
+        obterBarcos()
             .then((barcos) => {
                 listaDeBarcos = barcos;
 
@@ -514,8 +526,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // 1) Lê os barcos do JSON para o <select> e para os nomes; 2) mostra as avaliações
-        fetch("data/barcos.json")
-            .then((resposta) => resposta.json())
+        obterBarcos()
             .then((barcos) => {
                 barcos.forEach((barco) => {
                     nomesDosBarcos[barco.id] = barco.nome;
@@ -773,8 +784,14 @@ document.addEventListener("DOMContentLoaded", () => {
             saudacao.textContent = `Olá, ${utilizador.user_metadata.nome_completo || utilizador.email}!`;
             comSessao.hidden = false;
 
-            fetch("data/barcos.json")
-                .then((resposta) => resposta.json())
+            // Se for administrador, mostra o link para a área de administração
+            supabaseClient.from("administradores").select("user_id").then(({ data: admins }) => {
+                if (admins && admins.length > 0) {
+                    document.getElementById("link-admin").hidden = false;
+                }
+            });
+
+            obterBarcos()
                 .then((barcos) => {
                     barcos.forEach((barco) => {
                         barcosPorId[barco.id] = barco;
@@ -787,6 +804,207 @@ document.addEventListener("DOMContentLoaded", () => {
         btnTerminarSessao.addEventListener("click", async () => {
             await supabaseClient.auth.signOut();
             window.location.href = "index.html";
+        });
+    }
+
+    // ===== Administração (admin.html) =====
+    const painelAdmin = document.getElementById("painel-admin");
+
+    if (painelAdmin && supabaseClient) {
+        const estadoAdmin = document.getElementById("estado-admin");
+        const formBarco = document.getElementById("form-barco");
+        const tituloFormBarco = document.getElementById("titulo-form-barco");
+        const campoId = document.getElementById("barco-id");
+        const campoNome = document.getElementById("barco-nome");
+        const campoLotacao = document.getElementById("barco-lotacao");
+        const campoPreco = document.getElementById("barco-preco");
+        const campoComprimento = document.getElementById("barco-comprimento");
+        const campoImagem = document.getElementById("barco-imagem");
+        const campoDescricao = document.getElementById("barco-descricao");
+        const btnCancelarEdicao = document.getElementById("btn-cancelar-edicao");
+        const mensagemBarcos = document.getElementById("mensagem-barcos");
+        const tabelaBarcos = document.getElementById("tabela-barcos");
+        const tabelaReservas = document.getElementById("tabela-reservas");
+
+        let idEmEdicao = null;         // null = adicionar um barco novo; texto = id do barco a editar
+        const nomesBarcosAdmin = {};   // ex.: { iate: "Iate Sunset Classic" }
+
+        // Cria uma célula <td> com texto
+        function celula(texto) {
+            const td = document.createElement("td");
+            td.textContent = texto;
+            return td;
+        }
+
+        // Volta a pôr o formulário em modo "Adicionar barco"
+        function limparFormularioBarco() {
+            formBarco.reset();
+            idEmEdicao = null;
+            campoId.disabled = false;
+            tituloFormBarco.textContent = "Adicionar barco";
+            btnCancelarEdicao.hidden = true;
+        }
+
+        // Preenche o formulário com os dados de um barco, para o editar
+        function editarBarco(barco) {
+            idEmEdicao = barco.id;
+            campoId.value = barco.id;
+            campoId.disabled = true; // o identificador (chave primária) não se altera
+            campoNome.value = barco.nome;
+            campoLotacao.value = barco.lotacao;
+            campoPreco.value = barco.precoNoite;
+            campoComprimento.value = barco.comprimento || "";
+            campoImagem.value = barco.imagem || "";
+            campoDescricao.value = barco.descricao || "";
+            tituloFormBarco.textContent = `Editar barco: ${barco.nome}`;
+            btnCancelarEdicao.hidden = false;
+            campoNome.focus();
+        }
+
+        // Remove um barco (DELETE)
+        async function removerBarco(barco) {
+            if (!confirm(`Tem a certeza que quer remover o ${barco.nome}?`)) return;
+
+            const { error } = await supabaseClient
+                .from("barcos")
+                .delete()
+                .eq("id", barco.id);
+
+            if (error) {
+                // 23503 = o barco está a ser usado em reservas ou avaliações (chave estrangeira)
+                mensagemBarcos.textContent = error.code === "23503"
+                    ? "Não é possível remover este barco: tem reservas ou avaliações associadas."
+                    : `Erro ao remover o barco: ${error.message}`;
+                return;
+            }
+
+            mensagemBarcos.textContent = "Barco removido.";
+            carregarBarcosAdmin();
+        }
+
+        // Mostra todos os barcos na tabela, com os botões Editar e Remover
+        async function carregarBarcosAdmin() {
+            const barcos = await obterBarcos();
+            tabelaBarcos.innerHTML = "";
+
+            barcos.forEach((barco) => {
+                nomesBarcosAdmin[barco.id] = barco.nome;
+
+                const linha = document.createElement("tr");
+
+                const btnEditar = document.createElement("button");
+                btnEditar.type = "button";
+                btnEditar.className = "btn-secundario";
+                btnEditar.textContent = "Editar";
+                btnEditar.addEventListener("click", () => editarBarco(barco));
+
+                const btnRemover = document.createElement("button");
+                btnRemover.type = "button";
+                btnRemover.className = "btn-secundario";
+                btnRemover.textContent = "Remover";
+                btnRemover.addEventListener("click", () => removerBarco(barco));
+
+                const acoes = document.createElement("div");
+                acoes.className = "acoes-tabela";
+                acoes.append(btnEditar, btnRemover);
+
+                const celulaAcoes = document.createElement("td");
+                celulaAcoes.appendChild(acoes);
+
+                linha.append(celula(barco.nome), celula(barco.lotacao), celula(`${barco.precoNoite}€`), celulaAcoes);
+                tabelaBarcos.appendChild(linha);
+            });
+        }
+
+        // Mostra as reservas de todos os clientes (função da base de dados, só para administradores)
+        async function carregarTodasReservas() {
+            const { data, error } = await supabaseClient.rpc("todas_as_reservas");
+
+            tabelaReservas.innerHTML = "";
+
+            if (error) {
+                tabelaReservas.innerHTML = `<tr><td colspan="5">Erro ao carregar as reservas: ${error.message}</td></tr>`;
+                return;
+            }
+
+            data
+                .filter((r) => r.barco && r.data_inicio && r.data_fim)
+                .forEach((reserva) => {
+                    const linha = document.createElement("tr");
+                    const cliente = (reserva.observacoes || "").split("|")[0].replace("Cliente:", "").trim();
+
+                    linha.append(
+                        celula(nomesBarcosAdmin[reserva.barco] || reserva.barco),
+                        celula(reserva.data_inicio.split("-").reverse().join("/")),
+                        celula(reserva.data_fim.split("-").reverse().join("/")),
+                        celula(reserva.hospedes),
+                        celula(cliente)
+                    );
+                    tabelaReservas.appendChild(linha);
+                });
+        }
+
+        // Guardar o barco: INSERT se for novo, UPDATE se estiver a editar
+        formBarco.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!formBarco.checkValidity()) {
+                formBarco.reportValidity();
+                return;
+            }
+
+            const dados = {
+                nome: campoNome.value.trim(),
+                lotacao: Number(campoLotacao.value),
+                preco_noite: Number(campoPreco.value),
+                comprimento: campoComprimento.value.trim(),
+                imagem: campoImagem.value.trim() || "images/logotipo.png",
+                descricao: campoDescricao.value.trim()
+            };
+
+            let resultado;
+            if (idEmEdicao) {
+                resultado = await supabaseClient.from("barcos").update(dados).eq("id", idEmEdicao);
+            } else {
+                resultado = await supabaseClient.from("barcos").insert({ id: campoId.value.trim(), ...dados });
+            }
+
+            if (resultado.error) {
+                // 23505 = já existe um barco com este identificador (chave primária repetida)
+                mensagemBarcos.textContent = resultado.error.code === "23505"
+                    ? "Já existe um barco com esse identificador."
+                    : `Erro ao guardar o barco: ${resultado.error.message}`;
+                return;
+            }
+
+            mensagemBarcos.textContent = idEmEdicao ? "Barco alterado com sucesso." : "Barco adicionado com sucesso.";
+            limparFormularioBarco();
+            carregarBarcosAdmin();
+        });
+
+        btnCancelarEdicao.addEventListener("click", limparFormularioBarco);
+
+        // Só mostra o painel a utilizadores que estão na tabela administradores
+        supabaseClient.auth.getUser().then(async ({ data }) => {
+            const utilizador = data ? data.user : null;
+
+            if (!utilizador) {
+                estadoAdmin.innerHTML = 'Precisa de <a href="login.html">iniciar sessão</a> como administrador.';
+                return;
+            }
+
+            const { data: admins } = await supabaseClient.from("administradores").select("user_id");
+
+            if (!admins || admins.length === 0) {
+                estadoAdmin.textContent = "Esta conta não tem permissões de administrador.";
+                return;
+            }
+
+            estadoAdmin.textContent = `Sessão iniciada como administrador (${utilizador.email}).`;
+            painelAdmin.hidden = false;
+
+            await carregarBarcosAdmin();
+            carregarTodasReservas();
         });
     }
 });

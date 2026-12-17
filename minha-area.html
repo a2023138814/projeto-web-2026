@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>A minha área | Lake House Boats</title>
-    <meta name="description" content="Área pessoal do cliente da Lake House Boats: consulte, altere e cancele as suas reservas.">
+    <meta name="description"
+        content="Área pessoal do cliente da Lake House Boats: consulte, altere e cancele as suas reservas.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="images/logotipo.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="js/script.js" defer></script>
 </head>
+
 <body>
     <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
 
@@ -40,6 +43,7 @@
 
             <div id="com-sessao" hidden>
                 <button type="button" class="btn-secundario btn-sair" id="btn-terminar-sessao">Terminar sessão</button>
+                <a href="admin.html" class="btn-secundario btn-sair" id="link-admin" hidden>Área de administração</a>
 
                 <h2>As minhas reservas</h2>
                 <p id="mensagem-area" class="nota-campo" aria-live="polite"></p>
@@ -53,4 +57,5 @@
         <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
     </footer>
 </body>
+
 </html>

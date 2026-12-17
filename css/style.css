@@ -575,6 +575,11 @@ footer p {
 .area-sec .btn-sair {
     width: auto;
     margin-top: var(--esp-3);
+    text-decoration: none; 
+}
+
+.area-sec a {
+    color: var(--cor-acento);
 }
 
 .lista-reservas {
@@ -608,7 +613,41 @@ footer p {
 .form-reserva[hidden] {
     display: none;
 }
+/* Administração */
+.tabela-contentor {
+    overflow-x: auto; /* tabelas largas fazem scroll só dentro do contentor */
+    margin-top: var(--esp-4);
+}
 
+.tabela-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+}
+
+.tabela-admin caption {
+    text-align: left;
+    font-weight: bold;
+    padding-block: var(--esp-2);
+}
+
+.tabela-admin th,
+.tabela-admin td {
+    padding: var(--esp-2) var(--esp-3);
+    border-bottom: 1px solid var(--cor-borda-suave);
+    text-align: left;
+}
+
+.acoes-tabela {
+    display: flex;
+    gap: var(--esp-2);
+}
+
+/* Qualquer elemento com o atributo hidden fica escondido (mesmo com display definido no CSS) */
+[hidden] {
+    display: none !important;
+}
 /* Media queries (mobile-first, do menor para o maior) */
 @media (min-width: 768px) {
     header {
