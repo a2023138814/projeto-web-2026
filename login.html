@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sessão — Lake House Boats</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="barcos.html">Barcos</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <section class="login-sec">
+            <h1>Iniciar Sessão</h1>
+            <p>Introduza os seus dados para concluir e confirmar a reserva.</p>
+
+            <form class="form-login" id="form-login" novalidate>
+                <fieldset>
+                    <legend>Dados da Conta</legend>
+
+                    <label for="email-login">E-mail</label>
+                    <input type="email" id="email-login" name="email" autocomplete="email" required>
+
+                    <label for="password-login">Palavra-passe</label>
+                    <input type="password" id="password-login" name="password" autocomplete="current-password" required>
+                </fieldset>
+
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+            <div class="login-criar-conta">
+                <p>Ainda não tem conta?</p>
+                <button type="button" class="btn-secundario" id="btn-criar-conta">Criar conta</button>
+            </div>
+
+            <div class="menu-criar-conta" id="menu-criar-conta" hidden>
+                <h2>Criar Nova Conta</h2>
+                <p>Preencha os dados para registar a sua conta e continuar a reserva.</p>
+
+                <form class="form-registo" id="form-registo" novalidate>
+                    <fieldset>
+                        <legend>Dados de Registo</legend>
+
+                        <label for="nome-registo">Nome completo</label>
+                        <input type="text" id="nome-registo" name="nome" autocomplete="name" required>
+
+                        <label for="email-registo">E-mail</label>
+                        <input type="email" id="email-registo" name="email" autocomplete="email" required>
+
+                        <label for="password-registo">Palavra-passe</label>
+                        <input type="password" id="password-registo" name="password" autocomplete="new-password" minlength="6" required>
+                    </fieldset>
+
+                    <div class="acoes-registo">
+                        <button type="submit" class="btn">Registar e Continuar</button>
+                        <button type="button" class="btn-secundario" id="btn-voltar-login">Voltar ao Login</button>
+                    </div>
+                </form>
+            </div>
+        </section>       
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

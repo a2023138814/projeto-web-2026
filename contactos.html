@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contactos | Lake House Boats</title>
+    <meta name="description" content="Entre em contacto com a Lake House Boats para dúvidas sobre embarcações, reservas, horários e localização.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logotipo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
+
+    <!-- Cabeçalho e Navegação -->
+    <header>
+        <div class="logo-container">
+            <img src="images/logotipo.png" alt="Logótipo Lake House Boats" class="site-logo">
+            <span class="marca-titulo">Lake House Boats</span>
+        </div>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="barcos.html">Barcos</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="contactos.html" aria-current="page">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal: Contactos -->
+    <main id="conteudo">
+        <section class="reserva-sec">
+            <h1>Contacte-nos</h1>
+            <p class="subtitulo-destaque">Tem alguma dúvida sobre os nossos barcos ou condições de aluguer? Fale connosco diretamente ou envie a sua mensagem.</p>
+
+            <div class="form-grupo">
+                <p><strong>Email:</strong> geral@lakehouseboats.pt</p>
+                <p><strong>Telefone:</strong> +351 239 000 000</p>
+                <p><strong>Localização:</strong> Barragem de Castelo do Bode, Rio Zêzere — Portugal</p>
+                <p><strong>Horário de Atendimento:</strong> Todos os dias, das 09:00 às 19:00</p>
+            </div>
+
+            <form action="#" method="POST" class="form-reserva">
+                <fieldset>
+                    <legend>Enviar Mensagem</legend>
+
+                    <div class="form-grupo">
+                        <label for="contacto-nome">Nome Completo *</label>
+                        <input type="text" id="contacto-nome" name="nome" autocomplete="name" required placeholder="Insira o seu nome">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="contacto-email">Email *</label>
+                        <input type="email" id="contacto-email" name="email" autocomplete="email" required placeholder="exemplo@dominio.com">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="contacto-assunto">Assunto *</label>
+                        <input type="text" id="contacto-assunto" name="assunto" required placeholder="Ex: Dúvida sobre disponibilidade">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="contacto-mensagem">Mensagem *</label>
+                        <textarea id="contacto-mensagem" name="mensagem" rows="5" required placeholder="Escreva aqui a sua mensagem..."></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
+    </footer>
+</body>
+</html>

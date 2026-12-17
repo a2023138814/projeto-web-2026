@@ -1,0 +1,29 @@
+[
+  {
+    "id": "veleiro",
+    "nome": "Veleiro Atlantic Star",
+    "lotacao": 8,
+    "comprimento": "12m",
+    "descricao": "Embarcação espaçosa ideal para grupos e famílias, com excelentes condições de hospitalidade.",
+    "precoNoite": 150,
+    "imagem": "images/veleiro-atlantic-star.jpg"
+  },
+  {
+    "id": "catamara",
+    "nome": "Catamarã Horizon",
+    "lotacao": 10,
+    "comprimento": "14m",
+    "descricao": "Catamarã com áreas amplas de convés para desfrutar da paisagem em plena tranquilidade.",
+    "precoNoite": 220,
+    "imagem": "images/catamara-horizon.jpg"
+  },
+  {
+    "id": "iate",
+    "nome": "Iate Sunset Classic",
+    "lotacao": 6,
+    "comprimento": "10m",
+    "descricao": "Design clássico e acolhedor, perfeitamente adaptado para estadias românticas.",
+    "precoNoite": 180,
+    "imagem": "images/iate-sunset-classic.jpg"
+  }
+]

@@ -2,76 +2,89 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lake House Boats - Reservas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservas | Lake House Boats</title>
+    <meta name="description" content="Reserve a sua embarcação na Lake House Boats: escolha o barco, datas de check-in e check-out e número de hóspedes.">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logotipo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
+    <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
 
     <!-- Cabeçalho e Navegação -->
     <header>
         <div class="logo-container">
-            <img src="images/Logotipo-LakeHouseBoats.png" alt="Logótipo Lake House Boats">
-            <h1>Lake House Boats</h1>
+            <img src="images/logotipo.png" alt="Logótipo Lake House Boats" class="site-logo">
+            <span class="marca-titulo">Lake House Boats</span>
         </div>
-        <nav>
-    <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="barcos.html">Barcos</a></li>
-        <li><a href="reservas.html">Reservas</a></li>
-        <li><a href="contactos.html">Contactos</a></li>
-    </ul>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="barcos.html">Barcos</a></li>
+                <li><a href="reservas.html" aria-current="page">Reservas</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
         </nav>
     </header>
 
     <!-- Conteúdo Principal: Formulário de Reserva -->
-    <main>
+    <main id="conteudo">
         <section class="reserva-sec">
-            <h2>Reserva a sua Embarcação</h2>
-            <p class="subtitulo-destaque">Preencha o formulário abaixo para solicitar a sua estadia a bordo.</p>
+            <h1>Reserve a sua Embarcação</h1>
+            <p class="subtitulo-destaque">Preencha o formulário abaixo para solicitar a sua estadia a bordo. Os campos marcados com * são obrigatórios.</p>
 
             <form action="#" method="POST" class="form-reserva">
-                <div class="form-grupo">
-                    <label for="nome">Nome Completo:</label>
-                    <input type="text" id="nome" name="nome" required placeholder="Insira o seu nome">
-                </div>
+                <fieldset>
+                    <legend>Dados do Cliente</legend>
 
-                <div class="form-grupo">
-                    <label for="email">Correio Eletrónico:</label>
-                    <input type="email" id="email" name="email" required placeholder="exemplo@dominio.com">
-                </div>
-
-                <div class="form-grupo">
-                    <label for="telefone">Número de Telemóvel:</label>
-                    <input type="tel" id="telefone" name="telefone" required placeholder="Ex: 912 345 678">
-                </div>
-
-                <div class="form-grupo">
-                    <label for="barco">Selecione o Barco:</label>
-                    <select id="barco" name="barco" required>
-                        <option value="" disabled selected>Escolha uma embarcação</option>
-                        <option value="veleiro">Veleiro Atlantic Star (150€ / noite)</option>
-                        <option value="catamara">Catamarã Horizon (220€ / noite)</option>
-                        <option value="iate">Iate Sunset Classic (180€ / noite)</option>
-                    </select>
-                </div>
-
-                <div class="form-linha">
                     <div class="form-grupo">
-                        <label for="checkin">Data de Início (Check-in):</label>
-                        <input type="date" id="checkin" name="checkin" required>
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Insira o seu nome">
                     </div>
 
                     <div class="form-grupo">
-                        <label for="checkout">Data de Fim (Check-out):</label>
-                        <input type="date" id="checkout" name="checkout" required>
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required placeholder="exemplo@dominio.com">
                     </div>
-                </div>
 
-                <div class="form-grupo">
-                    <label for="hospedes">Número de Hóspedes:</label>
-                    <input type="number" id="hospedes" name="hospedes" min="1" max="12" required placeholder="Ex: 4">
-                </div>
+                    <div class="form-grupo">
+                        <label for="telefone">Número de Telemóvel *</label>
+                        <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" title="Introduza exatamente 9 dígitos numéricos (ex: 912345678)" required placeholder="Ex: 912345678">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Detalhes da Estadia</legend>
+
+                    <div class="form-grupo">
+                        <label for="barco">Selecione o Barco *</label>
+                        <select id="barco" name="barco" required>
+                            <option value="" disabled selected>Escolha uma embarcação</option>
+                            <option value="veleiro">Veleiro Atlantic Star (150€ / noite)</option>
+                            <option value="catamara">Catamarã Horizon (220€ / noite)</option>
+                            <option value="iate">Iate Sunset Classic (180€ / noite)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-linha">
+                        <div class="form-grupo">
+                            <label for="checkin">Data de Início (Check-in) *</label>
+                            <input type="date" id="checkin" name="checkin" required>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="checkout">Data de Fim (Check-out) *</label>
+                            <input type="date" id="checkout" name="checkout" required disabled>
+                        </div>
+                    </div>
+
+                   <div class="form-grupo">
+                        <label for="hospedes">Número de Hóspedes *</label>
+                        <input type="number" id="hospedes" name="hospedes" min="1" max="10" inputmode="numeric" required placeholder="Ex: 4">
+                    </div>  
+                </fieldset>
 
                 <button type="submit" class="btn-enviar">Confirmar Reserva</button>
             </form>
@@ -80,8 +93,7 @@
 
     <!-- Rodapé -->
     <footer>
-        <p>&copy; 2026 Lake House Boats. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
     </footer>
-
 </body>
 </html>
