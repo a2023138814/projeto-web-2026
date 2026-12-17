@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A minha área | Lake House Boats</title>
+    <meta name="description" content="Área pessoal do cliente da Lake House Boats: consulte, altere e cancele as suas reservas.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logotipo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
+
+    <!-- Cabeçalho e Navegação -->
+    <header>
+        <div class="logo-container">
+            <img src="images/logotipo.png" alt="Logótipo Lake House Boats" class="site-logo">
+            <span class="marca-titulo">Lake House Boats</span>
+        </div>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="barcos.html">Barcos</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="minha-area.html" aria-current="page">A minha área</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal: Área pessoal -->
+    <main id="conteudo">
+        <section class="area-sec">
+            <h1>A minha área</h1>
+            <p id="saudacao">A verificar a sessão...</p>
+
+            <p id="sem-sessao" hidden>Para ver as suas reservas, <a href="login.html">inicie sessão</a>.</p>
+
+            <div id="com-sessao" hidden>
+                <button type="button" class="btn-secundario btn-sair" id="btn-terminar-sessao">Terminar sessão</button>
+
+                <h2>As minhas reservas</h2>
+                <p id="mensagem-area" class="nota-campo" aria-live="polite"></p>
+                <div class="lista-reservas" id="lista-reservas"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
+    </footer>
+</body>
+</html>

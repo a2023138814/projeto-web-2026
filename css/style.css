@@ -14,12 +14,18 @@
     --cor-borda-suave: #1e3a8a;
 
     /* Escala de espaçamentos */
-    --esp-1: 0.25rem; /* 4px */
-    --esp-2: 0.5rem;  /* 8px */
-    --esp-3: 1rem;    /* 16px */
-    --esp-4: 1.5rem;  /* 24px */
-    --esp-5: 2rem;    /* 32px */
-    --esp-6: 4rem;    /* 64px */
+    --esp-1: 0.25rem;
+    /* 4px */
+    --esp-2: 0.5rem;
+    /* 8px */
+    --esp-3: 1rem;
+    /* 16px */
+    --esp-4: 1.5rem;
+    /* 24px */
+    --esp-5: 2rem;
+    /* 32px */
+    --esp-6: 4rem;
+    /* 64px */
 
     /* Cantos e sombras */
     --raio: 8px;
@@ -83,6 +89,7 @@ p {
 
 /* Respeito por redução de movimento */
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -467,6 +474,7 @@ footer p {
 .texto-centro {
     text-align: center;
 }
+
 /* Filtros do catálogo */
 .filtros {
     display: grid;
@@ -495,6 +503,7 @@ footer p {
 .card-barco[hidden] {
     display: none;
 }
+
 /* Nota por baixo de um campo */
 .nota-campo {
     font-size: 0.875rem;
@@ -551,6 +560,55 @@ footer p {
     letter-spacing: 2px;
 }
 
+/* Área pessoal */
+.area-sec {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: var(--esp-5) var(--esp-4);
+}
+
+.area-sec h2 {
+    margin-block: var(--esp-5) var(--esp-3);
+}
+
+.area-sec .btn-sair {
+    width: auto;
+    margin-top: var(--esp-3);
+}
+
+.lista-reservas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--esp-4);
+    align-items: start;
+}
+
+.cartao-reserva {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    padding: var(--esp-4);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+}
+
+.acoes-reserva {
+    display: flex;
+    gap: var(--esp-3);
+    margin-top: var(--esp-2);
+}
+
+.form-editar {
+    margin-top: var(--esp-3);
+}
+
+/* Formulários escondidos com o atributo hidden (edição de reservas, avaliações) */
+.form-reserva[hidden] {
+    display: none;
+}
+
 /* Media queries (mobile-first, do menor para o maior) */
 @media (min-width: 768px) {
     header {
@@ -603,12 +661,16 @@ footer p {
         flex-direction: row;
         gap: var(--esp-4);
     }
-    
+
     .filtros {
         grid-template-columns: repeat(4, 1fr);
     }
 
-        .lista-avaliacoes {
+    .lista-avaliacoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lista-reservas {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -618,6 +680,7 @@ footer p {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
 /* Página de Login */
 .login-sec {
     max-width: 480px;
@@ -632,7 +695,7 @@ footer p {
     margin-bottom: 0.5rem;
 }
 
-.login-sec > p {
+.login-sec>p {
     margin-bottom: 1.5rem;
     opacity: 0.9;
 }
@@ -685,6 +748,7 @@ footer p {
     font-weight: 600;
     cursor: pointer;
 }
+
 .login-criar-conta {
     margin-top: 1.6rem;
     padding-top: 1.4rem;
@@ -732,6 +796,7 @@ footer p {
     outline: 3px solid #f59e0b;
     outline-offset: 2px;
 }
+
 .menu-criar-conta {
     margin-top: 1.75rem;
     padding-top: 1.5rem;
@@ -743,7 +808,7 @@ footer p {
     font-size: 1.3rem;
 }
 
-.menu-criar-conta > p {
+.menu-criar-conta>p {
     margin-bottom: 1.25rem;
     font-size: 0.92rem;
     color: rgba(255, 255, 255, 0.78);

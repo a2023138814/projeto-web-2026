@@ -333,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? "Sessão iniciada e reserva guardada com sucesso!"
                     : "Sessão iniciada com sucesso."
             );
-            window.location.href = "index.html";
+            window.location.href = "minha-area.html";
         });
     }
 
@@ -397,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? "Conta criada, sessão iniciada e reserva guardada com sucesso!"
                         : "Conta criada e sessão iniciada com sucesso."
                 );
-                window.location.href = "index.html";
+                window.location.href = "minha-area.html";
             } else {
                 alert("Conta criada. Confirme o seu e-mail antes de iniciar sessão.");
             }
@@ -571,6 +571,222 @@ document.addEventListener("DOMContentLoaded", () => {
             formAvaliacao.reset();
             mensagemAvaliacao.textContent = "Obrigado! A sua avaliação foi publicada.";
             carregarAvaliacoes();
+        });
+    }
+
+    // ===== Área pessoal (minha-area.html) =====
+    const listaReservas = document.getElementById("lista-reservas");
+
+    if (listaReservas && supabaseClient) {
+        const saudacao = document.getElementById("saudacao");
+        const semSessao = document.getElementById("sem-sessao");
+        const comSessao = document.getElementById("com-sessao");
+        const mensagemArea = document.getElementById("mensagem-area");
+        const btnTerminarSessao = document.getElementById("btn-terminar-sessao");
+        const barcosPorId = {}; // ex.: { iate: { nome: "Iate Sunset Classic", precoNoite: 180, lotacao: 6 } }
+
+        // "2026-12-27" -> "27/12/2026"
+        function mostrarData(texto) {
+            const [ano, mes, dia] = texto.split("-");
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        // Número de noites entre duas datas "AAAA-MM-DD"
+        function noitesEntre(inicio, fim) {
+            const umDia = 24 * 60 * 60 * 1000;
+            return Math.round((new Date(fim) - new Date(inicio)) / umDia);
+        }
+
+        // Cria o cartão de uma reserva, com os botões Editar e Cancelar
+        function criarCartaoReserva(reserva) {
+            const barco = barcosPorId[reserva.barco];
+            const nomeBarco = barco ? barco.nome : reserva.barco;
+            const noites = noitesEntre(reserva.data_inicio, reserva.data_fim);
+
+            const artigo = document.createElement("article");
+            artigo.className = "cartao-reserva";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = nomeBarco;
+
+            const datas = document.createElement("p");
+            datas.textContent = `${mostrarData(reserva.data_inicio)} a ${mostrarData(reserva.data_fim)} (${noites} noite(s))`;
+
+            const pessoas = document.createElement("p");
+            pessoas.textContent = `Hóspedes: ${reserva.hospedes}`;
+
+            const total = document.createElement("p");
+            total.className = "preco";
+            total.textContent = barco ? `Total: ${noites * barco.precoNoite}€` : "";
+
+            // Botões
+            const acoes = document.createElement("div");
+            acoes.className = "acoes-reserva";
+
+            const btnEditar = document.createElement("button");
+            btnEditar.type = "button";
+            btnEditar.className = "btn-secundario";
+            btnEditar.textContent = "Editar";
+
+            const btnCancelar = document.createElement("button");
+            btnCancelar.type = "button";
+            btnCancelar.className = "btn-secundario";
+            btnCancelar.textContent = "Cancelar reserva";
+
+            acoes.append(btnEditar, btnCancelar);
+
+            // Formulário de edição (escondido até carregar em "Editar")
+            const form = document.createElement("form");
+            form.className = "form-reserva form-editar";
+            form.hidden = true;
+            form.innerHTML = `
+                <div class="form-grupo">
+                    <label for="inicio-${reserva.id}">Check-in *</label>
+                    <input type="date" id="inicio-${reserva.id}" required>
+                </div>
+                <div class="form-grupo">
+                    <label for="fim-${reserva.id}">Check-out *</label>
+                    <input type="date" id="fim-${reserva.id}" required>
+                </div>
+                <div class="form-grupo">
+                    <label for="hospedes-${reserva.id}">Hóspedes *</label>
+                    <input type="number" id="hospedes-${reserva.id}" min="1" required>
+                </div>
+                <button type="submit" class="btn-enviar">Guardar alterações</button>
+            `;
+
+            const campoInicio = form.querySelector(`#inicio-${reserva.id}`);
+            const campoFim = form.querySelector(`#fim-${reserva.id}`);
+            const campoHospedes = form.querySelector(`#hospedes-${reserva.id}`);
+
+            // Valores atuais e limites
+            campoInicio.value = reserva.data_inicio;
+            campoFim.value = reserva.data_fim;
+            campoHospedes.value = reserva.hospedes;
+            campoInicio.min = formatarData(new Date());
+            campoFim.min = somarDias(reserva.data_inicio, 1);
+            if (barco) {
+                campoHospedes.max = barco.lotacao;
+            }
+
+            // O check-out tem de ser, no mínimo, o dia a seguir ao check-in
+            campoInicio.addEventListener("change", () => {
+                campoFim.min = somarDias(campoInicio.value, 1);
+                if (campoFim.value < campoFim.min) {
+                    campoFim.value = campoFim.min;
+                }
+            });
+
+            // Mostrar / esconder o formulário
+            btnEditar.addEventListener("click", () => {
+                form.hidden = !form.hidden;
+                btnEditar.textContent = form.hidden ? "Editar" : "Fechar edição";
+            });
+
+            // Guardar as alterações (UPDATE)
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const { error } = await supabaseClient
+                    .from("reservas")
+                    .update({
+                        data_inicio: campoInicio.value,
+                        data_fim: campoFim.value,
+                        hospedes: Number(campoHospedes.value)
+                    })
+                    .eq("id", reserva.id);
+
+                if (error) {
+                    mensagemArea.textContent = `Erro ao alterar a reserva: ${error.message}`;
+                    return;
+                }
+
+                mensagemArea.textContent = "Reserva alterada com sucesso.";
+                carregarReservas();
+            });
+
+            // Cancelar a reserva (DELETE)
+            btnCancelar.addEventListener("click", async () => {
+                const confirmar = confirm(`Tem a certeza que quer cancelar a reserva do ${nomeBarco}?`);
+                if (!confirmar) return;
+
+                const { error } = await supabaseClient
+                    .from("reservas")
+                    .delete()
+                    .eq("id", reserva.id);
+
+                if (error) {
+                    mensagemArea.textContent = `Erro ao cancelar a reserva: ${error.message}`;
+                    return;
+                }
+
+                mensagemArea.textContent = "Reserva cancelada.";
+                carregarReservas();
+            });
+
+            artigo.append(titulo, datas, pessoas, total, acoes, form);
+            return artigo;
+        }
+
+        // Lê as reservas do cliente (o RLS só devolve as do próprio utilizador)
+        async function carregarReservas() {
+            const { data, error } = await supabaseClient
+                .from("reservas")
+                .select("id, barco, data_inicio, data_fim, hospedes")
+                .order("data_inicio", { ascending: true });
+
+            if (error) {
+                mensagemArea.textContent = `Erro ao carregar as reservas: ${error.message}`;
+                return;
+            }
+
+            // Ignora reservas incompletas (sem barco ou sem datas)
+            const reservas = data.filter((r) => r.barco && r.data_inicio && r.data_fim);
+
+            listaReservas.innerHTML = "";
+
+            if (reservas.length === 0) {
+                listaReservas.innerHTML = '<p>Ainda não tem reservas. <a href="barcos.html">Veja os nossos barcos</a>.</p>';
+                return;
+            }
+
+            reservas.forEach((reserva) => {
+                listaReservas.appendChild(criarCartaoReserva(reserva));
+            });
+        }
+
+        // Verifica a sessão: sem sessão mostra o aviso; com sessão mostra as reservas
+        supabaseClient.auth.getUser().then(({ data }) => {
+            const utilizador = data ? data.user : null;
+
+            if (!utilizador) {
+                saudacao.textContent = "Ainda não iniciou sessão.";
+                semSessao.hidden = false;
+                return;
+            }
+
+            saudacao.textContent = `Olá, ${utilizador.user_metadata.nome_completo || utilizador.email}!`;
+            comSessao.hidden = false;
+
+            fetch("data/barcos.json")
+                .then((resposta) => resposta.json())
+                .then((barcos) => {
+                    barcos.forEach((barco) => {
+                        barcosPorId[barco.id] = barco;
+                    });
+                    carregarReservas();
+                });
+        });
+
+        // Terminar sessão
+        btnTerminarSessao.addEventListener("click", async () => {
+            await supabaseClient.auth.signOut();
+            window.location.href = "index.html";
         });
     }
 });
