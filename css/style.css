@@ -511,6 +511,46 @@ footer p {
     text-align: center;
 }
 
+/* Avaliações dos clientes */
+.avaliacoes-sec {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--esp-5) var(--esp-4);
+}
+
+.avaliacoes-sec h2 {
+    margin-bottom: var(--esp-3);
+}
+
+.form-avaliacao {
+    margin-block: var(--esp-4) var(--esp-5);
+}
+
+.lista-avaliacoes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--esp-4);
+}
+
+.avaliacao {
+    padding: var(--esp-4);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+}
+
+.avaliacao h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--esp-2);
+}
+
+.estrelas {
+    color: var(--cor-acento);
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+}
+
 /* Media queries (mobile-first, do menor para o maior) */
 @media (min-width: 768px) {
     header {
@@ -566,6 +606,10 @@ footer p {
     
     .filtros {
         grid-template-columns: repeat(4, 1fr);
+    }
+
+        .lista-avaliacoes {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 

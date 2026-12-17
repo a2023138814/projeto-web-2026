@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     }
 
-        // ===== Filtros do catálogo (barcos.html) =====
+    // ===== Filtros do catálogo (barcos.html) =====
     const formFiltros = document.getElementById("filtros");
 
     if (formFiltros && listaBarcos) {
@@ -451,6 +451,126 @@ document.addEventListener("DOMContentLoaded", () => {
 
             formContacto.reset();
             alert("Mensagem enviada e guardada com sucesso!");
+        });
+    }
+
+    // ===== Avaliações dos clientes (barcos.html) =====
+    const listaAvaliacoes = document.getElementById("lista-avaliacoes");
+    const formAvaliacao = document.getElementById("form-avaliacao");
+
+    if (listaAvaliacoes && formAvaliacao && supabaseClient) {
+        const avisoAvaliar = document.getElementById("aviso-avaliar");
+        const selectAvaliacaoBarco = document.getElementById("avaliacao-barco");
+        const mensagemAvaliacao = document.getElementById("mensagem-avaliacao");
+        const nomesDosBarcos = {}; // ex.: { iate: "Iate Sunset Classic" }
+
+        // Transforma um número em estrelas: 4 -> "★★★★☆"
+        function desenharEstrelas(numero) {
+            return "★".repeat(numero) + "☆".repeat(5 - numero);
+        }
+
+        // Lê as avaliações do Supabase e mostra-as na página
+        async function carregarAvaliacoes() {
+            const { data, error } = await supabaseClient
+                .from("avaliacoes")
+                .select("barco, nome, estrelas, comentario, created_at")
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                listaAvaliacoes.innerHTML = "<p>Não foi possível carregar as avaliações.</p>";
+                return;
+            }
+
+            if (data.length === 0) {
+                listaAvaliacoes.innerHTML = "<p>Ainda não há avaliações. Seja o primeiro a avaliar!</p>";
+                return;
+            }
+
+            listaAvaliacoes.innerHTML = "";
+
+            data.forEach((avaliacao) => {
+                const artigo = document.createElement("article");
+                artigo.className = "avaliacao";
+
+                const titulo = document.createElement("h3");
+                titulo.textContent = nomesDosBarcos[avaliacao.barco] || avaliacao.barco;
+
+                const estrelas = document.createElement("p");
+                estrelas.className = "estrelas";
+                estrelas.textContent = desenharEstrelas(avaliacao.estrelas);
+                estrelas.setAttribute("aria-label", `${avaliacao.estrelas} de 5 estrelas`);
+
+                const comentario = document.createElement("p");
+                comentario.textContent = avaliacao.comentario;
+
+                const autor = document.createElement("p");
+                autor.className = "nota-campo";
+                const dataTexto = new Date(avaliacao.created_at).toLocaleDateString("pt-PT");
+                autor.textContent = `${avaliacao.nome} · ${dataTexto}`;
+
+                artigo.append(titulo, estrelas, comentario, autor);
+                listaAvaliacoes.appendChild(artigo);
+            });
+        }
+
+        // 1) Lê os barcos do JSON para o <select> e para os nomes; 2) mostra as avaliações
+        fetch("data/barcos.json")
+            .then((resposta) => resposta.json())
+            .then((barcos) => {
+                barcos.forEach((barco) => {
+                    nomesDosBarcos[barco.id] = barco.nome;
+
+                    const opcao = document.createElement("option");
+                    opcao.value = barco.id;
+                    opcao.textContent = barco.nome;
+                    selectAvaliacaoBarco.appendChild(opcao);
+                });
+
+                carregarAvaliacoes();
+            });
+
+        // Só mostra o formulário a quem tem sessão iniciada
+        supabaseClient.auth.getUser().then(({ data }) => {
+            if (data && data.user) {
+                formAvaliacao.hidden = false;
+                avisoAvaliar.hidden = true;
+            }
+        });
+
+        // Publicar uma avaliação
+        formAvaliacao.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!formAvaliacao.checkValidity()) {
+                formAvaliacao.reportValidity();
+                return;
+            }
+
+            const { data } = await supabaseClient.auth.getUser();
+            const utilizador = data ? data.user : null;
+
+            if (!utilizador) {
+                mensagemAvaliacao.textContent = "Inicie sessão para publicar uma avaliação.";
+                return;
+            }
+
+            const { error } = await supabaseClient
+                .from("avaliacoes")
+                .insert({
+                    barco: selectAvaliacaoBarco.value,
+                    nome: utilizador.user_metadata.nome_completo || "Cliente",
+                    estrelas: Number(document.getElementById("avaliacao-estrelas").value),
+                    comentario: document.getElementById("avaliacao-comentario").value.trim()
+                });
+
+            if (error) {
+                mensagemAvaliacao.textContent = `Erro ao publicar a avaliação: ${error.message}`;
+                return;
+            }
+
+            formAvaliacao.reset();
+            mensagemAvaliacao.textContent = "Obrigado! A sua avaliação foi publicada.";
+            carregarAvaliacoes();
         });
     }
 });
