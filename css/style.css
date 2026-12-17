@@ -467,7 +467,34 @@ footer p {
 .texto-centro {
     text-align: center;
 }
+/* Filtros do catálogo */
+.filtros {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--esp-3);
+    align-items: end;
+    margin-bottom: var(--esp-4);
+    padding: var(--esp-4);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    text-align: left;
+}
 
+.filtros input,
+.filtros select {
+    padding: var(--esp-2) var(--esp-3);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-size: 1rem;
+}
+
+/* Cartão escondido pelos filtros */
+.card-barco[hidden] {
+    display: none;
+}
 /* Nota por baixo de um campo */
 .nota-campo {
     font-size: 0.875rem;
@@ -535,6 +562,10 @@ footer p {
     .form-linha {
         flex-direction: row;
         gap: var(--esp-4);
+    }
+    
+    .filtros {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 

@@ -50,7 +50,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 barcos.forEach((barco) => {
                     const article = document.createElement("article");
                     article.className = "card-barco";
-
+                    // Dados usados pelos filtros (barcos.html)
+                    article.dataset.nome = barco.nome.toLowerCase();
+                    article.dataset.preco = barco.precoNoite;
+                    article.dataset.lotacao = barco.lotacao;
                     const divImagem = document.createElement("div");
                     divImagem.className = "card-imagem";
 
@@ -94,6 +97,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.error(erro);
                 listaBarcos.innerHTML = "<p>Não foi possível carregar os barcos neste momento.</p>";
             });
+    }
+
+        // ===== Filtros do catálogo (barcos.html) =====
+    const formFiltros = document.getElementById("filtros");
+
+    if (formFiltros && listaBarcos) {
+        const filtroNome = document.getElementById("filtro-nome");
+        const filtroPreco = document.getElementById("filtro-preco");
+        const filtroPessoas = document.getElementById("filtro-pessoas");
+        const resultadoFiltros = document.getElementById("resultado-filtros");
+
+        function aplicarFiltros() {
+            const texto = filtroNome.value.trim().toLowerCase();
+            const precoMaximo = Number(filtroPreco.value); // 0 = qualquer preço
+            const pessoas = Number(filtroPessoas.value);   // 0 = sem filtro
+            const cartoes = listaBarcos.querySelectorAll(".card-barco");
+            let visiveis = 0;
+
+            cartoes.forEach((cartao) => {
+                const passaNome = cartao.dataset.nome.includes(texto);
+                const passaPreco = !precoMaximo || Number(cartao.dataset.preco) <= precoMaximo;
+                const passaPessoas = !pessoas || Number(cartao.dataset.lotacao) >= pessoas;
+
+                cartao.hidden = !(passaNome && passaPreco && passaPessoas);
+                if (!cartao.hidden) {
+                    visiveis++;
+                }
+            });
+
+            resultadoFiltros.textContent = visiveis === 0
+                ? "Nenhum barco corresponde aos filtros escolhidos."
+                : `${visiveis} barco(s) encontrado(s).`;
+        }
+
+        formFiltros.addEventListener("input", aplicarFiltros);
+        formFiltros.addEventListener("reset", () => setTimeout(aplicarFiltros));
+        formFiltros.addEventListener("submit", (event) => event.preventDefault());
     }
 
     // ===== Formulário de reserva =====

@@ -32,7 +32,31 @@
             <h1>Os nossos barcos</h1>
             <p class="subtitulo-destaque">Conheça os nossos barcos disponíveis para aluguer por noite, equipados com todo o conforto para a sua estadia na água.</p>
 
+            <form class="filtros" id="filtros" role="search" aria-label="Filtrar barcos">
+                <div class="form-grupo">
+                    <label for="filtro-nome">Pesquisar</label>
+                    <input type="search" id="filtro-nome" name="nome" placeholder="Ex: veleiro">
+                </div>
 
+                <div class="form-grupo">
+                    <label for="filtro-preco">Preço máximo por noite</label>
+                    <select id="filtro-preco" name="preco">
+                        <option value="">Qualquer preço</option>
+                        <option value="150">Até 150€</option>
+                        <option value="200">Até 200€</option>
+                        <option value="250">Até 250€</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="filtro-pessoas">Número de pessoas</label>
+                    <input type="number" id="filtro-pessoas" name="pessoas" min="1" max="10" placeholder="Ex: 4">
+                </div>
+
+                <button type="reset" class="btn-secundario">Limpar filtros</button>
+            </form>
+
+            <p id="resultado-filtros" class="nota-campo" aria-live="polite"></p>
             <div class="grelha-barcos" id="lista-barcos"></div>
         </section>
     </main>
