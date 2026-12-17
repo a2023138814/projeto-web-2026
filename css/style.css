@@ -468,6 +468,22 @@ footer p {
     text-align: center;
 }
 
+/* Nota por baixo de um campo */
+.nota-campo {
+    font-size: 0.875rem;
+    color: var(--cor-texto-suave);
+}
+
+/* Resumo do preço total na página de reservas */
+.resumo-preco {
+    padding: var(--esp-3);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background-color: var(--cor-superficie);
+    font-weight: bold;
+    text-align: center;
+}
+
 /* Media queries (mobile-first, do menor para o maior) */
 @media (min-width: 768px) {
     header {
@@ -573,9 +589,9 @@ footer p {
     width: 100%;
     padding: 0.7rem 0.85rem;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background-color: #ffffff;
-    color: #111827;
+    border: 1px solid var(--cor-borda-suave);
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
     font-size: 1rem;
     box-sizing: border-box;
 }
@@ -685,9 +701,9 @@ footer p {
     width: 100%;
     padding: 0.7rem 0.85rem;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background-color: #ffffff;
-    color: #111827;
+    border: 1px solid var(--cor-borda-suave);
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
     font-size: 1rem;
     box-sizing: border-box;
 }

@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reservas | Lake House Boats</title>
-    <meta name="description" content="Reserve a sua embarcação na Lake House Boats: escolha o barco, datas de check-in e check-out e número de hóspedes.">
+    <meta name="description"
+        content="Reserve a sua embarcação na Lake House Boats: escolha o barco, datas de check-in e check-out e número de hóspedes.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="images/logotipo.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="js/script.js" defer></script>
 </head>
+
 <body>
     <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
 
@@ -33,7 +36,8 @@
     <main id="conteudo">
         <section class="reserva-sec">
             <h1>Reserve a sua Embarcação</h1>
-            <p class="subtitulo-destaque">Preencha o formulário abaixo para solicitar a sua estadia a bordo. Os campos marcados com * são obrigatórios.</p>
+            <p class="subtitulo-destaque">Preencha o formulário abaixo para solicitar a sua estadia a bordo. Os campos
+                marcados com * são obrigatórios.</p>
 
             <form action="#" method="POST" class="form-reserva">
                 <fieldset>
@@ -41,17 +45,22 @@
 
                     <div class="form-grupo">
                         <label for="nome">Nome Completo *</label>
-                        <input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Insira o seu nome">
+                        <input type="text" id="nome" name="nome" autocomplete="name" required
+                            placeholder="Insira o seu nome">
                     </div>
 
                     <div class="form-grupo">
                         <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" autocomplete="email" required placeholder="exemplo@dominio.com">
+                        <input type="email" id="email" name="email" autocomplete="email" required
+                            placeholder="exemplo@dominio.com">
                     </div>
 
                     <div class="form-grupo">
                         <label for="telefone">Número de Telemóvel *</label>
-                        <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" title="Introduza exatamente 9 dígitos numéricos (ex: 912345678)" required placeholder="Ex: 912345678">
+                        <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric"
+                            pattern="[0-9]{9}" minlength="9" maxlength="9"
+                            title="Introduza exatamente 9 dígitos numéricos (ex: 912345678)" required
+                            placeholder="Ex: 912345678">
                     </div>
                 </fieldset>
 
@@ -62,9 +71,6 @@
                         <label for="barco">Selecione o Barco *</label>
                         <select id="barco" name="barco" required>
                             <option value="" disabled selected>Escolha uma embarcação</option>
-                            <option value="veleiro">Veleiro Atlantic Star (150€ / noite)</option>
-                            <option value="catamara">Catamarã Horizon (220€ / noite)</option>
-                            <option value="iate">Iate Sunset Classic (180€ / noite)</option>
                         </select>
                     </div>
 
@@ -80,12 +86,16 @@
                         </div>
                     </div>
 
-                   <div class="form-grupo">
+                    <div class="form-grupo">
                         <label for="hospedes">Número de Hóspedes *</label>
-                        <input type="number" id="hospedes" name="hospedes" min="1" max="10" inputmode="numeric" required placeholder="Ex: 4">
-                    </div>  
+                        <input type="number" id="hospedes" name="hospedes" min="1" max="10" inputmode="numeric" required
+                            placeholder="Ex: 4">
+                        <small id="info-lotacao" class="nota-campo">Máximo de hóspedes de acordo com a lotação do
+                            barco.</small>
+                    </div>
                 </fieldset>
-
+                <p class="resumo-preco" id="resumo-preco" aria-live="polite">Escolha o barco e as datas para ver o preço
+                    total.</p>
                 <button type="submit" class="btn-enviar">Confirmar Reserva</button>
             </form>
         </section>
@@ -96,4 +106,5 @@
         <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
     </footer>
 </body>
+
 </html>

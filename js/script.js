@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Aplicação Lake House Boats carregada com sucesso.");
 
-    const ANO_MINIMO = 2026;
-    const ANO_MAXIMO = 9999;
     const SUPABASE_URL = "https://rzfpducuwjsddwmgjrag.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AFO7iTDj_-tRQLTxSdTLEg_P5-WJOFH";
 
@@ -59,6 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     const img = document.createElement("img");
                     img.src = barco.imagem;
                     img.alt = barco.nome;
+                    img.width = 400;
+                    img.height = 300;
+                    img.loading = "lazy";
 
                     divImagem.appendChild(img);
 
@@ -95,144 +96,134 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     }
 
-    // Validação de datas (ano mínimo 2026) e hóspedes (máximo 10)
+    // ===== Formulário de reserva =====
     const formReserva = document.querySelector(".form-reserva");
-    const camposData = document.querySelectorAll('input[type="date"]');
-
-    camposData.forEach((input) => {
-        input.setAttribute("min", `${ANO_MINIMO}-01-01`);
-        input.setAttribute("max", `${ANO_MAXIMO}-12-31`);
-
-        const validarAno = () => {
-            if (!input.value) {
-                input.setCustomValidity("");
-                return;
-            }
-
-            const ano = Number(input.value.split("-")[0]);
-            if (!Number.isInteger(ano) || ano < ANO_MINIMO || ano > ANO_MAXIMO) {
-                input.setCustomValidity(`Introduza um ano válido de 4 dígitos (a partir de ${ANO_MINIMO}).`);
-            } else {
-                input.setCustomValidity("");
-            }
-        };
-
-        input.addEventListener("input", validarAno);
-        input.addEventListener("change", validarAno);
-        input.addEventListener("blur", validarAno);
-    });
-
+    const selectBarco = document.getElementById("barco");
     const checkin = document.getElementById("checkin");
     const checkout = document.getElementById("checkout");
-
-    if (checkin && checkout) {
-        const sincronizarDatas = () => {
-            const minPadrao = `${ANO_MINIMO}-01-01`;
-
-            if (checkin.value) {
-                checkout.disabled = false;
-
-                const anoCheckin = Number(checkin.value.split("-")[0]);
-                const dataMinimaCheckout =
-                    anoCheckin >= ANO_MINIMO && checkin.value > minPadrao
-                        ? checkin.value
-                        : minPadrao;
-
-                checkout.min = dataMinimaCheckout;
-
-                if (checkout.value && checkout.value < dataMinimaCheckout) {
-                    checkout.value = dataMinimaCheckout;
-                }
-            } else {
-                checkout.value = "";
-                checkout.min = minPadrao;
-                checkout.disabled = true;
-            }
-        };
-
-        sincronizarDatas();
-        checkin.addEventListener("input", sincronizarDatas);
-        checkin.addEventListener("change", sincronizarDatas);
-        checkin.addEventListener("blur", sincronizarDatas);
-    }
-
     const hospedes = document.getElementById("hospedes");
+    const infoLotacao = document.getElementById("info-lotacao");
+    const resumoPreco = document.getElementById("resumo-preco");
 
-    if (hospedes) {
-        const limitarHospedes = () => {
-            if (hospedes.value === "") return;
+    let listaDeBarcos = [];
+    let precoTotal = 0;
 
-            let valor = Math.trunc(Number(hospedes.value));
-            if (valor > 10) {
-                valor = 10;
-            }
-            hospedes.value = String(valor);
-        };
-
-        hospedes.addEventListener("input", limitarHospedes);
-        hospedes.addEventListener("change", limitarHospedes);
+    // Data no formato "AAAA-MM-DD", usado pelos campos type="date"
+    function formatarData(data) {
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+        const dia = String(data.getDate()).padStart(2, "0");
+        return `${data.getFullYear()}-${mes}-${dia}`;
     }
 
-    if (formReserva) {
-        formReserva.addEventListener("submit", (event) => {
-            if (formReserva.querySelector("#contacto-mensagem")) {
-                return;
-            }
-            let valido = true;
+    // Soma dias a uma data "AAAA-MM-DD"
+    function somarDias(textoData, dias) {
+        const data = new Date(`${textoData}T00:00:00`);
+        data.setDate(data.getDate() + dias);
+        return formatarData(data);
+    }
 
-            camposData.forEach((input) => {
-                if (!input.value) {
-                    input.setCustomValidity(`Preencha uma data válida com ano a partir de ${ANO_MINIMO}.`);
-                    valido = false;
-                } else {
-                    const ano = Number(input.value.split("-")[0]);
-                    if (!Number.isInteger(ano) || ano < ANO_MINIMO || ano > ANO_MAXIMO) {
-                        input.setCustomValidity(`Introduza um ano válido de 4 dígitos (a partir de ${ANO_MINIMO}).`);
-                        valido = false;
-                    } else {
-                        input.setCustomValidity("");
-                    }
+    // Barco escolhido no <select>
+    function barcoEscolhido() {
+        return listaDeBarcos.find((barco) => barco.id === selectBarco.value);
+    }
+
+    // Check-in a partir de hoje; check-out no mínimo no dia seguinte
+    function atualizarDatas() {
+        checkin.min = formatarData(new Date());
+
+        if (checkin.value) {
+            checkout.disabled = false;
+            checkout.min = somarDias(checkin.value, 1);
+            if (checkout.value && checkout.value < checkout.min) {
+                checkout.value = checkout.min;
+            }
+        } else {
+            checkout.value = "";
+            checkout.disabled = true;
+        }
+    }
+
+    // Máximo de hóspedes = lotação do barco
+    function atualizarHospedes() {
+        const barco = barcoEscolhido();
+        if (!barco) return;
+
+        hospedes.max = barco.lotacao;
+        infoLotacao.textContent = `O ${barco.nome} leva no máximo ${barco.lotacao} pessoas.`;
+    }
+
+    // Preço total = noites x preço por noite
+    function atualizarPreco() {
+        const barco = barcoEscolhido();
+
+        if (!barco || !checkin.value || !checkout.value) {
+            precoTotal = 0;
+            resumoPreco.textContent = "Escolha o barco e as datas para ver o preço total.";
+            return;
+        }
+
+        const umDia = 24 * 60 * 60 * 1000;
+        const noites = (new Date(checkout.value) - new Date(checkin.value)) / umDia;
+        precoTotal = noites * barco.precoNoite;
+        resumoPreco.textContent = `${noites} noite(s) × ${barco.precoNoite}€ = Total: ${precoTotal}€`;
+    }
+
+    function atualizarTudo() {
+        atualizarDatas();
+        atualizarHospedes();
+        atualizarPreco();
+    }
+
+    // Só corre na página de reservas
+    if (formReserva && selectBarco) {
+        fetch("data/barcos.json")
+            .then((resposta) => resposta.json())
+            .then((barcos) => {
+                listaDeBarcos = barcos;
+
+                barcos.forEach((barco) => {
+                    const opcao = document.createElement("option");
+                    opcao.value = barco.id;
+                    opcao.textContent = `${barco.nome} (${barco.precoNoite}€ / noite)`;
+                    selectBarco.appendChild(opcao);
+                });
+
+                // Barco que veio no link (reservas.html?barco=iate)
+                const barcoDoLink = new URLSearchParams(window.location.search).get("barco");
+                if (barcoDoLink) {
+                    selectBarco.value = barcoDoLink;
                 }
+
+                atualizarTudo();
             });
 
-            if (hospedes && hospedes.value !== "") {
-                const numHospedes = Number(hospedes.value);
-                if (numHospedes < 1 || numHospedes > 10) {
-                    hospedes.setCustomValidity("O número de hóspedes deve estar entre 1 e 10.");
-                    valido = false;
-                } else {
-                    hospedes.setCustomValidity("");
-                }
-            }
+        selectBarco.addEventListener("change", atualizarTudo);
+        checkin.addEventListener("change", atualizarTudo);
+        checkout.addEventListener("change", atualizarTudo);
+        atualizarDatas();
 
-            if (!valido || !formReserva.checkValidity()) {
-                event.preventDefault();
+        formReserva.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!formReserva.checkValidity()) {
                 formReserva.reportValidity();
                 return;
             }
 
-            event.preventDefault();
-
-            const selectBarco = document.getElementById("barco");
-            const nomeReserva = document.getElementById("nome");
-            const telefoneReserva = document.getElementById("telefone");
-
             const dadosReserva = {
-                nome: nomeReserva ? nomeReserva.value.trim() : "",
-                telefone: telefoneReserva ? telefoneReserva.value.trim() : "",
-                barco: (selectBarco && selectBarco.value)
-                    ? selectBarco.value
-                    : (new URLSearchParams(window.location.search).get("barco") || ""),
-                checkin: checkin ? checkin.value : "",
-                checkout: checkout ? checkout.value : "",
-                hospedes: hospedes ? hospedes.value : ""
+                nome: document.getElementById("nome").value.trim(),
+                telefone: document.getElementById("telefone").value.trim(),
+                barco: selectBarco.value,
+                checkin: checkin.value,
+                checkout: checkout.value,
+                hospedes: hospedes.value,
+                precoTotal: precoTotal
             };
             sessionStorage.setItem("reservaPendente", JSON.stringify(dadosReserva));
 
             window.location.href = "login.html";
         });
     }
-
     const formLogin = document.querySelector(".form-login");
 
     async function guardarReservaPendente() {
@@ -253,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     data_inicio: dados.checkin || null,
                     data_fim: dados.checkout || null,
                     hospedes: dados.hospedes ? Number(dados.hospedes) : null,
-                    observacoes: `Cliente: ${dados.nome || ""} | Tel: ${dados.telefone || ""}`.trim()
+                    observacoes: `Cliente: ${dados.nome || ""} | Tel: ${dados.telefone || ""} | Total: ${dados.precoTotal || 0}€`.trim()
                 });
 
             if (error) {

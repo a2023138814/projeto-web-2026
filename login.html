@@ -1,13 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sessão — Lake House Boats</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar Sessão | Lake House Boats</title>
+    <meta name="description"
+        content="Inicie sessão ou crie uma conta na Lake House Boats para concluir as suas reservas.">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logotipo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
+
 <body>
+    <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
+
     <header>
+        <div class="logo-container">
+            <img src="images/logotipo.png" alt="Logótipo Lake House Boats" class="site-logo">
+            <span class="marca-titulo">Lake House Boats</span>
+        </div>
         <nav aria-label="Principal">
             <ul>
                 <li><a href="index.html">Início</a></li>
@@ -56,7 +69,8 @@
                         <input type="email" id="email-registo" name="email" autocomplete="email" required>
 
                         <label for="password-registo">Palavra-passe</label>
-                        <input type="password" id="password-registo" name="password" autocomplete="new-password" minlength="6" required>
+                        <input type="password" id="password-registo" name="password" autocomplete="new-password"
+                            minlength="6" required>
                     </fieldset>
 
                     <div class="acoes-registo">
@@ -65,14 +79,13 @@
                     </div>
                 </form>
             </div>
-        </section>       
+        </section>
     </main>
 
     <footer>
         <p>&copy; 2026 Lake House Boats — Projeto de Aplicações Web (ISCAC)</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/script.js"></script>
 </body>
+
 </html>

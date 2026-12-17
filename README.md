@@ -6,6 +6,8 @@ Composição do Grupo
 * Tiago Alves — a2024136659
 * Maria Rita Carvalho Simões — a2023138814
 
+**Site publicado: ** https://a2023138814.github.io/projeto-web-2026/ 
+
 Descrição do Projeto
 Plataforma web para gestão e reserva de aluguer de barcos. O website permite consultar a frota disponível, visualizar os detalhes e características de cada embarcação e efetuar pedidos de reserva online.
 
@@ -13,6 +15,7 @@ Tecnologias Utilizadas
 * HTML5
 * CSS3
 * JavaScript
+* Supabase (login e base de dados)
 * Git & GitHub
 
 Estrutura de Ficheiros
@@ -21,4 +24,8 @@ Estrutura de Ficheiros
 * `js/` - Scripts de interatividade
 * `images/` - Recursos visuais e imagens dos barcos
 * `barcos.html` - Página dos barcos do website
-* `reservas.html`- Página de reservas do website
+* `reservas.html` - Página de reservas do website
+* `contactos.html` - Página de contactos
+* `login.html` - Iniciar sessão e criar conta
+* `data/barcos.json` - Dados dos barcos
+* `docs/` - Mockups da Entrega 1
